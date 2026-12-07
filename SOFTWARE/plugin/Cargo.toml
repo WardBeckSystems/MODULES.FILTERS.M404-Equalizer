@@ -6,7 +6,7 @@
 #       wbs-m404 = { ..., default-features = false }
 [package]
 name = "wbs-m404"
-version = "2.5.6"
+version = "26.12.7"
 edition = "2021"
 license = "LicenseRef-Ward-Beck"
 description = "Ward-Beck M404 hi-lo pass equalizer"
