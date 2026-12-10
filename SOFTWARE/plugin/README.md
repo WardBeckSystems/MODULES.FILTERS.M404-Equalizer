@@ -25,4 +25,4 @@ python3 tools/build_plugins.py M404          # (from WBSps.ca) build, deploy to 
 **Sources.** The M404 manual (general description, technical data); outline drawing 404-04-010 (M404A, Feb 1970)
 for the escutcheon.
 
-Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+Copyright (c) 2016 Tony Kuzub, contributor and maintainer (1@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
