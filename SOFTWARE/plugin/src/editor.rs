@@ -1,4 +1,4 @@
-// Copyright (c) 2016 Tony Kuzub, contributor and maintainer (1@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
+// Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
 //! The M404A escutcheon as drawn on 404-04-010 (Feb 1970): 1.58 × 6.625 in, black anodised, photo-etched.
 //! Upright as it sits beside a straight-line fader: WBS M404A at the top, HF CUT (kHz), the HI / HI & LO / LO
 //! selector, LF CUT (Hz × 100), then EQUALIZER ON switch and lamp. Positions measured off the drawing in

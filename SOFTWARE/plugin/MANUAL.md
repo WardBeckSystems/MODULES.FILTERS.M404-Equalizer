@@ -113,4 +113,4 @@ M402B). The insert filters the first eight channels of a stream; more channels p
   JACK, or run with `--backend alsa` (Linux), `coreaudio` (macOS) or `wasapi` (Windows), and pick devices with
   `--input-device` / `--output-device`.
 
-Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Licensed under the Apache License 2.0; maintainer: 1@like.audio
+Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Licensed under the Apache License 2.0; maintainer: i@like.audio
