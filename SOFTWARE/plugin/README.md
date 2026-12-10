@@ -1,5 +1,7 @@
 # M404 Hi-Lo Pass Equalizer: plugin
 
+Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow.
+
 The Ward-Beck M404 Hi-Lo Pass Equalizer (1968|1) as a **VST3 / CLAP plugin** with its M404A escutcheon, and as
 the DSP the **Ward-Beck Audio Tap** can run as an insert.
 
