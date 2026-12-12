@@ -1,0 +1,231 @@
+{
+ "id": "M404",
+ "model": "M404",
+ "brand": "WBS",
+ "label": "Hi-Lo Pass EQ",
+ "source": "XTM.WBSps.ca/Filters.WBSps.ca/web/M404.ts",
+ "panel": {
+  "w": 40.13,
+  "top": 152,
+  "bottom": 14,
+  "items": [
+   {
+    "kind": "knob",
+    "key": "hf",
+    "label": "HF CUT",
+    "at": [
+     20,
+     135.7
+    ],
+    "d": 13,
+    "cap": "black",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "ticks": 11,
+    "scale": [
+     [
+      0,
+      ".5"
+     ],
+     [
+      1,
+      "1"
+     ],
+     [
+      2,
+      "2"
+     ],
+     [
+      3,
+      "3"
+     ],
+     [
+      4,
+      "4"
+     ],
+     [
+      5,
+      "5"
+     ],
+     [
+      6,
+      "6"
+     ],
+     [
+      7,
+      "8"
+     ],
+     [
+      8,
+      "10"
+     ],
+     [
+      9,
+      "12"
+     ],
+     [
+      10,
+      "OFF"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "at": [
+     20,
+     122.6
+    ],
+    "s": "HF CUT ×1K",
+    "size": 2.4
+   },
+   {
+    "kind": "knob",
+    "key": "mode",
+    "label": "SECTION",
+    "values": [
+     "hi",
+     "both",
+     "lo"
+    ],
+    "at": [
+     20,
+     95.2
+    ],
+    "d": 13,
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "ticks": 3,
+    "scale": [
+     [
+      0,
+      "HI"
+     ],
+     [
+      1,
+      "BOTH"
+     ],
+     [
+      2,
+      "LO"
+     ]
+    ]
+   },
+   {
+    "kind": "knob",
+    "key": "lf",
+    "label": "LF CUT",
+    "at": [
+     20,
+     53.6
+    ],
+    "d": 13,
+    "cap": "black",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "ticks": 11,
+    "scale": [
+     [
+      0,
+      "OFF"
+     ],
+     [
+      1,
+      ".7"
+     ],
+     [
+      2,
+      "1"
+     ],
+     [
+      3,
+      "1.5"
+     ],
+     [
+      4,
+      "2.5"
+     ],
+     [
+      5,
+      "5"
+     ],
+     [
+      6,
+      "10"
+     ],
+     [
+      7,
+      "20"
+     ],
+     [
+      8,
+      "30"
+     ],
+     [
+      9,
+      "40"
+     ],
+     [
+      10,
+      "50"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "at": [
+     20,
+     40.5
+    ],
+    "s": "LF CUT ×100",
+    "size": 2.4
+   },
+   {
+    "kind": "text",
+    "at": [
+     4,
+     19.24
+    ],
+    "s": "EQ",
+    "size": 2.5,
+    "down": true
+   },
+   {
+    "kind": "wire",
+    "from": [
+     11.5,
+     19.24
+    ],
+    "to": [
+     23.96,
+     19.24
+    ]
+   },
+   {
+    "kind": "push",
+    "key": "eq_on",
+    "label": "EQUALIZER ON",
+    "at": [
+     11.5,
+     19.24
+    ],
+    "d": 8.4,
+    "colour": "white"
+   },
+   {
+    "kind": "led",
+    "label": "EQUALIZER ON",
+    "at": [
+     23.96,
+     19.24
+    ],
+    "colour": "amber",
+    "when": [
+     "eq_on"
+    ]
+   }
+  ]
+ }
+}
