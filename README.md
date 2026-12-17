@@ -17,6 +17,8 @@ Ward-Beck Systems M404, 1968|1. Wiki page: [M404 on WBSps.ca](https://wardbecksy
 
 <!-- module data: tools/module_specs.py, tools/forum_quotes.py -->
 
+**Rumblings from the factory:** [12 answers](RUMBLINGS.md) from the Beck family: how it was made, bought and looked after.
+
 ## Specifications
 
 From the technical data sheet: [1968 - M404 - P3.jpg](MANUALS/1968%20-%20M404%20-%20P3.jpg) page 1 (read by OCR; check against the page). As data: [`Specifications.json`](Specifications.json).
