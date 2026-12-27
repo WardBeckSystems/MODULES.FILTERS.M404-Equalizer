@@ -1,8 +1,9 @@
 // Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
 //! Ward-Beck M404 Hi-Lo Pass Equalizer (1968).
 //!
-//! `dsp` is the signal path on its own (used by the Ward-Beck Audio Tap). With the default feature `vst`
-//! this crate is also a full VST3 / CLAP plugin whose editor is the M404A escutcheon (drawing 404-04-010).
+//! `dsp`, the DSP (Digital Signal Processing) part, is the signal path on its own (used by the Ward-Beck
+//! Audio Tap). With the default feature `vst` this crate is also a full VST3 (Virtual Studio Technology 3) /
+//! CLAP (CLever Audio Plug-in) plugin whose editor is the M404A escutcheon (drawing 404-04-010).
 
 pub mod dsp;
 pub mod filter;
@@ -18,13 +19,13 @@ mod plugin {
     use nih_plug::prelude::*;
     use std::sync::Arc;
 
-    fn hz(v: f32) -> String {
-        if v == 0.0 {
+    fn frequency_text(frequency: f32) -> String {
+        if frequency == 0.0 {
             "OFF".into()
-        } else if v >= 1000.0 {
-            format!("{} kHz", v / 1000.0)
+        } else if frequency >= 1000.0 {
+            format!("{} kHz", frequency / 1000.0)
         } else {
-            format!("{v} Hz")
+            format!("{frequency} Hz")
         }
     }
 
@@ -54,15 +55,15 @@ mod plugin {
 
     impl Default for Params404 {
         fn default() -> Self {
-            let d = Settings::default();
+            let defaults = Settings::default();
             Params404 {
                 editor_state: crate::editor::default_state(),
-                eq_on: BoolParam::new("EQUALIZER ON", d.eq_on),
+                eq_on: BoolParam::new("EQUALIZER ON", defaults.eq_on),
                 mode: EnumParam::new("HI / LO", Selector::Both),
-                hf: IntParam::new("HF CUT", d.hf as i32, IntRange::Linear { min: 0, max: 10 })
-                    .with_value_to_string(Arc::new(|i| hz(HF_HZ[i.clamp(0, 10) as usize]))),
-                lf: IntParam::new("LF CUT", d.lf as i32, IntRange::Linear { min: 0, max: 10 })
-                    .with_value_to_string(Arc::new(|i| hz(LF_HZ[i.clamp(0, 10) as usize]))),
+                hf: IntParam::new("HF CUT", defaults.hf as i32, IntRange::Linear { min: 0, max: 10 })
+                    .with_value_to_string(Arc::new(|step| frequency_text(HF_HZ[step.clamp(0, 10) as usize]))),
+                lf: IntParam::new("LF CUT", defaults.lf as i32, IntRange::Linear { min: 0, max: 10 })
+                    .with_value_to_string(Arc::new(|step| frequency_text(LF_HZ[step.clamp(0, 10) as usize]))),
             }
         }
     }
@@ -81,18 +82,18 @@ mod plugin {
             }
         }
 
-        /// The same settings from plain parameter values looked up by parameter id (bool 0 / 1, int and enum as
-        /// their index): how a host outside nih-plug (the Pro Tools build) drives the DSP.
-        pub fn settings_from(v: &dyn Fn(&str) -> f32) -> Settings {
+        /// The same settings from plain parameter values looked up by parameter id (a switch is 0 or 1, a stepped or listed
+        /// value is its index): how a host outside nih-plug (the Pro Tools build) drives the signal path.
+        pub fn settings_from(value_of: &dyn Fn(&str) -> f32) -> Settings {
             Settings {
-                eq_on: (v("eq_on") > 0.5),
-                mode: match <Selector as Enum>::from_index(v("mode").round() as usize) {
+                eq_on: (value_of("eq_on") > 0.5),
+                mode: match <Selector as Enum>::from_index(value_of("mode").round() as usize) {
                     Selector::Hi => Mode::Hi,
                     Selector::Both => Mode::Both,
                     Selector::Lo => Mode::Lo,
                 },
-                hf: (v("hf").round() as i32) as usize,
-                lf: (v("lf").round() as i32) as usize,
+                hf: (value_of("hf").round() as i32) as usize,
+                lf: (value_of("lf").round() as i32) as usize,
             }
         }
     }
@@ -129,7 +130,7 @@ mod plugin {
             self.params.clone()
         }
 
-        fn editor(&mut self, _async_executor: AsyncExecutor<Self>) -> Option<Box<dyn Editor>> {
+        fn editor(&mut self, _executor: AsyncExecutor<Self>) -> Option<Box<dyn Editor>> {
             crate::editor::create(self.params.clone())
         }
 
@@ -147,7 +148,7 @@ mod plugin {
             self.dsp.reset();
         }
 
-        fn process(&mut self, buffer: &mut Buffer, _aux: &mut AuxiliaryBuffers, _context: &mut impl ProcessContext<Self>) -> ProcessStatus {
+        fn process(&mut self, buffer: &mut Buffer, _auxiliary: &mut AuxiliaryBuffers, _context: &mut impl ProcessContext<Self>) -> ProcessStatus {
             self.dsp.set(self.params.settings());
             self.dsp.process(buffer.as_slice());
             ProcessStatus::Normal
@@ -173,13 +174,13 @@ mod plugin {
 
         #[test]
         fn settings_from_matches_settings() {
-            let p = Params404::default();
-            let map = p.param_map();
-            let v = |id: &str| {
-                let (_, ptr, _) = map.iter().find(|(i, _, _)| i == id).expect(id);
-                unsafe { ptr.unmodulated_plain_value() }
+            let parameters = Params404::default();
+            let map = parameters.param_map();
+            let value_of = |id: &str| {
+                let (_, pointer, _) = map.iter().find(|(name, _, _)| name == id).expect(id);
+                unsafe { pointer.unmodulated_plain_value() }
             };
-            assert_eq!(format!("{:?}", Params404::settings_from(&v)), format!("{:?}", p.settings()));
+            assert_eq!(format!("{:?}", Params404::settings_from(&value_of)), format!("{:?}", parameters.settings()));
         }
     }
 
