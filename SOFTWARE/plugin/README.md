@@ -22,6 +22,13 @@ cargo test --no-default-features
 python3 tools/build_plugins.py M404          # (from WBSps.ca) build, deploy to ~/.vst3 ~/.clap, load in REAPER
 ```
 
+## Check-in with the Audio Tap
+
+While an instance is loaded in a DAW (Digital Audio Workstation), it tells a Ward-Beck Audio Tap on the same computer
+that it is there: every 30 seconds it sends its model, name, format (VST3, CLAP or standalone), version and the name of
+the host program to `http://127.0.0.1:8467/api/daw`. The XTM's M5212 DOWNLOADS module then lists it. Nothing leaves the
+computer, no audio is sent, and with no Tap running nothing happens.
+
 **Sources.** The M404 manual (general description, technical data); outline drawing 404-04-010 (M404A, Feb 1970)
 for the escutcheon.
 
