@@ -1,6 +1,6 @@
 # M404 Hi-Lo Pass Equalizer: plugin
 
-Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow.
+Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow. Tests: [TEST.md](TEST.md).
 
 The Ward-Beck M404 Hi-Lo Pass Equalizer (1968|1) as a **VST3 / CLAP plugin** with its M404A escutcheon, and as
 the DSP the **Ward-Beck Audio Tap** can run as an insert.
@@ -18,7 +18,7 @@ The hardware's 35 dB mic preamplifier is left out: the plugin runs at unity, as 
 
 ```bash
 cargo xtask bundle wbs-m404 --release        # target/bundled/wbs-m404.vst3 and wbs-m404.clap
-cargo test --no-default-features
+cargo test --locked --no-default-features    # the DSP's tests, as the release runs them (all tests: TEST.md)
 python3 tools/build_plugins.py M404          # (from WBSps.ca) build, deploy to ~/.vst3 ~/.clap, load in REAPER
 ```
 
