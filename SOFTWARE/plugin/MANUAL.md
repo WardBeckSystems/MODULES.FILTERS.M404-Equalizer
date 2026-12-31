@@ -87,6 +87,13 @@ The same DSP (this crate with `default-features = false`) runs as the **M404** i
 the XTM the M404 stands in the second FILTERS rack (four, each beside an M462A) and the third (four, each beside an
 M402B). The insert filters the first eight channels of a stream; more channels pass through.
 
+## Check-in with the Audio Tap
+
+While an instance is loaded in a DAW (Digital Audio Workstation), it tells a Ward-Beck Audio Tap on the same computer
+that it is there: every 30 seconds it sends its model, name, format (VST3, CLAP or standalone), version and the name of
+the host program to `http://127.0.0.1:8467/api/daw`. The XTM's M5212 DOWNLOADS module then lists it. Nothing leaves the
+computer, no audio is sent, and with no Tap running nothing happens.
+
 ## Specifications
 
 | | |
@@ -99,7 +106,7 @@ M402B). The insert filters the first eight channels of a stream; more channels p
 | Filters | 3rd-order Butterworth, 18 dB/octave |
 | Parameters | 4: EQUALIZER ON, HI / LO, HF CUT, LF CUT (all stepped) |
 | Window | 214 × 860 px |
-| Version | 26.12.7 |
+| Version | 26.12.30 |
 | IDs | CLAP `ca.ward-beck.m404`; VST3 class `WBS-M404-HiLoEq1` |
 
 ## Troubleshooting
