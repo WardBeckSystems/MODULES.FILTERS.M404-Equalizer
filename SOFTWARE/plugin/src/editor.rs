@@ -1,5 +1,5 @@
 // Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
-//! The M404 front panel: the module's face as the XTM draws it (face.json, written by the XTM's
+//! The M404 front panel: the module's face as the XTM (Ward-Beck XTM console) draws it (face.json, written by the XTM's
 //! tools/plugin-faces.mjs from Filters.WBSps.ca/web/M404.ts), its keys and knobs on this plugin's parameters.
 
 use crate::plugin::{Params404};
@@ -12,23 +12,23 @@ use wbs_panel::{Bind, Rack, Wiring};
 static RACK: LazyLock<Rack> = LazyLock::new(|| Rack::new(include_str!("../face.json")));
 
 pub fn default_state() -> Arc<EguiState> {
-    let (w, h) = RACK.size(1.5);
-    EguiState::from_size(w, h)
+    let (width, height) = RACK.size(1.5);
+    EguiState::from_size(width, height)
 }
 
 struct Wired<'a> {
-    p: &'a Params404,
+    parameters: &'a Params404,
 }
 
 impl Wiring for Wired<'_> {
     fn bind(&self, key: &str) -> Option<Bind> {
-        let p = self.p;
+        let parameters = self.parameters;
         Some(match key {
-            "eq_on" => Bind::parameter(&p.eq_on),
-            // HI / BOTH / LO: the face's positions 0 … 2, as the enum
-            "mode" => Bind::parameter(&p.mode),
-            "hf" => Bind::parameter(&p.hf),
-            "lf" => Bind::parameter(&p.lf),
+            "eq_on" => Bind::parameter(&parameters.equalizer_on),
+            // high, both, low: the face's positions 0 … 2, as the enum
+            "mode" => Bind::parameter(&parameters.mode),
+            "hf" => Bind::parameter(&parameters.high),
+            "lf" => Bind::parameter(&parameters.low),
             _ => return None,
         })
     }
@@ -40,11 +40,11 @@ impl Wiring for Wired<'_> {
 }
 
 pub fn create(params: Arc<Params404>) -> Option<Box<dyn Editor>> {
-    create_egui_editor(params.editor_state.clone(), (), |ctx, _| wbs_panel::setup(ctx), move |ctx, setter, _| {
-        egui::CentralPanel::default().frame(Frame::NONE).show(ctx, |ui| {
-            RACK.show(ui, setter, &Wired { p: &params });
+    create_egui_editor(params.editor_state.clone(), (), |context, _| wbs_panel::setup(context), move |context, setter, _| {
+        egui::CentralPanel::default().frame(Frame::NONE).show(context, |ui| {
+            RACK.show(ui, setter, &Wired { parameters: &params });
         });
-        ctx.request_repaint_after(std::time::Duration::from_millis(33));
+        context.request_repaint_after(std::time::Duration::from_millis(33));
     })
 }
 
@@ -55,10 +55,10 @@ mod tests {
     /// Every knob and key of the face turns one of this plugin's parameters.
     #[test]
     fn the_face_is_wired() {
-        let p = Params404::default();
-        let w = Wired { p: &p };
-        for k in RACK.faces[0].keys() {
-            assert!(w.bind(k).is_some(), "{k} has no parameter");
+        let parameters = Params404::default();
+        let wiring = Wired { parameters: &parameters };
+        for key in RACK.faces[0].keys() {
+            assert!(wiring.bind(key).is_some(), "{key} has no parameter");
         }
     }
 }
