@@ -24,11 +24,11 @@ impl Wiring for Wired<'_> {
     fn bind(&self, key: &str) -> Option<Bind> {
         let p = self.p;
         Some(match key {
-            "eq_on" => Bind::param(&p.eq_on),
+            "eq_on" => Bind::parameter(&p.eq_on),
             // HI / BOTH / LO: the face's positions 0 … 2, as the enum
-            "mode" => Bind::param(&p.mode),
-            "hf" => Bind::param(&p.hf),
-            "lf" => Bind::param(&p.lf),
+            "mode" => Bind::parameter(&p.mode),
+            "hf" => Bind::parameter(&p.hf),
+            "lf" => Bind::parameter(&p.lf),
             _ => return None,
         })
     }
